@@ -211,7 +211,7 @@ section{padding-block:110px}
 .phone:focus-visible{box-shadow:0 0 0 2px var(--champ),0 40px 100px rgba(0,0,0,.75)}
 .phone::before{content:"";position:absolute;top:22px;left:50%;translate:-50%;width:30%;height:24px;border-radius:20px;background:#000;z-index:6}
 .phone::after{content:"";position:absolute;right:-5px;top:24%;width:4px;height:60px;border-radius:3px;background:#5a4528}
-.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000;touch-action:none}
+.scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000;touch-action:pan-y}
 .slide{position:absolute;inset:0;background:radial-gradient(120% 70% at 70% 15%,var(--h,rgba(170,120,50,.5)),transparent 70%),linear-gradient(170deg,#1e170e,#070605)}
 .slide.up{animation:sup .45s cubic-bezier(.2,.8,.2,1)}.slide.down{animation:sdn .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes sup{from{translate:0 100%}}@keyframes sdn{from{translate:0 -100%}}
@@ -259,7 +259,7 @@ section{padding-block:110px}
  <div class="shi rv">
   <h2 class="shbig" lang="en" dir="ltr">SHORTS</h2>
   <p class="shsub"><span lang="yi">שאָרטס</span><b></b><span>שורטס</span></p>
-  <p class="shdesc">רגעים קצרים מהשמחות. לוחצים ▶ לצפייה, גוללים או לוחצים בצדדים כדי לעבור.</p>
+  <p class="shdesc">רגעים קצרים מהשמחות. לוחצים ▶ לצפייה, ולוחצים בצדדי הטלפון כדי לעבור.</p>
   <div class="shctl"><span class="cnt" id="shcount"></span><button type="button" id="shp" aria-label="הקודם">↑</button><button type="button" id="shn" aria-label="הבא">↓</button><button type="button" id="shhelp">איך זה עובד?</button></div>
   <p class="note" id="shnote" style="margin:16px 0 0;text-align:inherit">השורטס כאן לדוגמה – מוסיפים שורטס מיוטיוב בחדר הבקרה.</p>
  </div>
@@ -267,7 +267,7 @@ section{padding-block:110px}
   <div class="scr" id="phs"></div>
   <button class="tap nx" id="tapn" type="button" aria-label="הסרטון הבא">‹</button><button class="tap pv" id="tapp" type="button" aria-label="הסרטון הקודם">›</button>
   <div class="dots" id="phd"></div>
-  <div class="coach" id="coach"><h4>ככה גוללים בשורטס</h4><div class="g"><span class="sw"></span>גוללים למעלה ולמטה<br>(או מחליקים עם האצבע)</div><div class="g"><div class="tp"><span>‹</span><span>›</span></div>לוחצים בצד שמאל לסרטון הבא<br>ובצד ימין לקודם</div><button type="button" id="coachok">הבנתי</button></div>
+  <div class="coach" id="coach"><h4>ככה עוברים בשורטס</h4><div class="g"><div class="tp"><span>‹</span><span>›</span></div>לוחצים בצד שמאל לסרטון הבא<br>ובצד ימין לקודם</div><div class="g"><span class="sw" style="rotate:90deg"></span>בטלפון: מחליקים הצידה<br>במחשב: לוחצים על הטלפון וגוללים</div><button type="button" id="coachok">הבנתי</button></div>
  </div>
 </div></section>
 
@@ -585,6 +585,22 @@ nav .in{background:rgba(32,22,72,.6);box-shadow:0 10px 40px rgba(10,0,40,.45)}
 footer{background:linear-gradient(transparent,rgba(10,4,30,.45))}
 .phone{box-shadow:0 0 0 1.5px #b98a48,0 0 0 4px #160f36,0 40px 100px rgba(10,0,40,.7),0 0 90px rgba(214,72,170,.25)}
 </style>
+<style>
+/* ===== smooth scrolling: lighter effects ===== */
+.aura,body::before{display:none!important}
+body{background-attachment:scroll!important}
+html{scroll-behavior:auto}
+.hero h1::after{display:none}
+.hero h1,.cpt,.atl,.shbig{filter:drop-shadow(0 3px 0 #7a4512) drop-shadow(0 10px 18px rgba(12,0,40,.45))!important}
+.spot::after{mix-blend-mode:normal!important;animation:none!important}.spot{animation:none!important}
+.vinyl,.eqs i,.rings i,.notes b{will-change:transform}
+.notes b:nth-child(n+7){display:none}
+.cta a.big,.btn.s,.tg,.pl,.sbadge,.splay,.achips,.cbar,.bar .in,#pv,.coach,.ar button,.back,.shctl button{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+nav .in{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!important}
+.cat,.vc,.song,.portal{transition:translate .3s,box-shadow .3s,border-color .3s}
+.th .bars i,.wave i{will-change:height}
+@media (max-width:820px){.vinyl,.rings,.eqs{display:none}.portal,.vc,.song,.cat{box-shadow:0 10px 24px rgba(10,0,40,.35)!important}}
+</style>
 <script id="data" type="application/json">{"cats": [{"id": "kabbalas", "he": "קבלת פנים", "en": "Reception", "yi": "קבלת־פּנים", "d": "השירה והאווירה בפתיחת השמחה", "h": "rgba(170,120,50,.5)"}, {"id": "chuppah", "he": "חופה", "en": "Chuppah", "yi": "חופּה", "d": "הרגעים הקדושים מתחת לחופה", "h": "rgba(46,120,92,.55)"}, {"id": "dancing", "he": "ריקודים", "en": "Dancing", "yi": "טענץ", "d": "מעגלי ריקוד וסטים סוחפים", "h": "rgba(190,140,50,.5)"}, {"id": "vlog", "he": "ולוג", "en": "Vlog", "yi": "וולאָג", "d": "סרט שלם מהשטח – מסתובבים בין המקומות ורואים איך היה", "h": "rgba(60,90,130,.5)"}], "items": [{"id": "r2", "type": "video", "cat": "dancing", "he": "יוני שטיין & יוסי טכובר & אהרן גורדון", "en": "Yoni Stein & Yossi Tchuver & Aharon Gordon", "yi": "", "url": "https://www.youtube.com/watch?v=5Fp1pr0W45o", "feat": true}, {"id": "r1", "type": "video", "cat": "vlog", "he": "א שבת אין צפת", "en": "A Shabbos in Tzfas", "yi": "אַ שבת אין צפֿת", "url": "https://drive.google.com/file/d/10Q2Uc1Kbok1p1uzvjXuG2mIw8xQGms_H/view", "feat": false}], "acats": [{"id": "a-chasanim", "he": "סינגלים לחתנים", "en": "Singles for Chassanim", "yi": "סינגלס פֿאַר חתנים"}, {"id": "a-yeshivos", "he": "סינגלים לישיבות", "en": "Yeshiva Singles", "yi": "סינגלס פֿאַר ישיבות"}, {"id": "a-grammen", "he": "גראמען", "en": "Grammen", "yi": "גראַמען"}, {"id": "a-kabbalas", "he": "קבלת פנים", "en": "Reception", "yi": "קבלת־פּנים"}, {"id": "a-shonot", "he": "שונות", "en": "Misc", "yi": "פֿאַרשידענעס"}]}</script>
 <script>
 {
@@ -665,9 +681,10 @@ function renderShorts(){const S=SH();$('shorts').hidden=!S.length;$('shnote').hi
  $('phs').addEventListener('click',e=>{if(e.target.closest('.splay'))playShort()});
  $('tapn').addEventListener('click',()=>step(1));$('tapp').addEventListener('click',()=>step(-1));
  $('shn').addEventListener('click',()=>step(1));$('shp').addEventListener('click',()=>step(-1));
- ph.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)<8)return;e.preventDefault();if(lock)return;lock=1;setTimeout(()=>lock=0,700);step(e.deltaY>0?1:-1)},{passive:false});
- ph.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
- ph.addEventListener('touchend',e=>{if(ty==null)return;const dy=ty-e.changedTouches[0].clientY;ty=null;if(Math.abs(dy)>40)step(dy>0?1:-1)});
+ let act=false;ph.addEventListener('pointerdown',()=>{act=true});ph.addEventListener('pointerleave',()=>{act=false});
+ ph.addEventListener('wheel',e=>{if(!act||Math.abs(e.deltaY)<8)return;e.preventDefault();if(lock)return;lock=1;setTimeout(()=>lock=0,700);step(e.deltaY>0?1:-1)},{passive:false});
+ let tx=null;ph.addEventListener('touchstart',e=>{ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
+ ph.addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=ty=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1)});
  ph.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='ArrowLeft'){e.preventDefault();step(1)}else if(e.key==='ArrowUp'||e.key==='ArrowRight'){e.preventDefault();step(-1)}else if(e.key==='Enter'&&e.target===ph)playShort()});
  const coach=$('coach'),seen=()=>{try{return localStorage.getItem('yv-coach')==='1'}catch(e){return false}};
  $('coachok').addEventListener('click',()=>{coach.classList.remove('on');try{localStorage.setItem('yv-coach','1')}catch(e){}});
