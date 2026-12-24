@@ -1,0 +1,132 @@
+{
+ "cats": [
+  {
+   "id": "kabbalas",
+   "he": "קבלת פנים",
+   "en": "Reception",
+   "yi": "קבלת־פּנים",
+   "d": "השירה והאווירה בפתיחת השמחה",
+   "h": "rgba(170,120,50,.5)"
+  },
+  {
+   "id": "chuppah",
+   "he": "חופה",
+   "en": "Chuppah",
+   "yi": "חופּה",
+   "d": "הרגעים הקדושים מתחת לחופה",
+   "h": "rgba(46,120,92,.55)"
+  },
+  {
+   "id": "dancing",
+   "he": "ריקודים",
+   "en": "Dancing",
+   "yi": "טענץ",
+   "d": "מעגלי ריקוד וסטים סוחפים",
+   "h": "rgba(190,140,50,.5)"
+  },
+  {
+   "id": "vlog",
+   "he": "ולוג",
+   "en": "Vlog",
+   "yi": "וולאָג",
+   "d": "סרט שלם מהשטח – מסתובבים בין המקומות ורואים איך היה",
+   "h": "rgba(60,90,130,.5)"
+  }
+ ],
+ "items": [
+  {
+   "id": "imy1lss67d52v",
+   "type": "short",
+   "cat": "chuppah",
+   "he": "חופה מרגשת יוני שטיין אושי פורוש עם הקלידן הרשי קופמן",
+   "en": "",
+   "yi": "",
+   "url": "https://youtube.com/shorts/kEXXB6ULX8o?feature=share",
+   "feat": false
+  },
+  {
+   "id": "imy1ksvn1myda",
+   "type": "short",
+   "cat": "dancing",
+   "he": "יוני שטיין בריקודי ל\"ג בעומר בישיבת ישמח לב ! אנרגיות בשמיים!",
+   "en": "",
+   "yi": "",
+   "url": "https://youtube.com/shorts/KDczRn_9-YI?feature=share",
+   "feat": false
+  },
+  {
+   "id": "imy1krulixd90",
+   "type": "short",
+   "cat": "kabbalas",
+   "he": "קבלת פנים מרגשת",
+   "en": "",
+   "yi": "",
+   "url": "https://yoni-stein.github.io/",
+   "feat": false
+  },
+  {
+   "id": "r2",
+   "type": "video",
+   "cat": "dancing",
+   "he": "יוני שטיין & יוסי טכובר & אהרן גורדון",
+   "en": "Yoni Stein & Yossi Tchuver & Aharon Gordon",
+   "yi": "",
+   "url": "https://www.youtube.com/watch?v=5Fp1pr0W45o",
+   "feat": true
+  },
+  {
+   "id": "r1",
+   "type": "video",
+   "cat": "vlog",
+   "he": "א שבת אין צפת",
+   "en": "A Shabbos in Tzfas",
+   "yi": "אַ שבת אין צפֿת",
+   "url": "https://drive.google.com/file/d/10Q2Uc1Kbok1p1uzvjXuG2mIw8xQGms_H/view",
+   "feat": false
+  }
+ ],
+ "acats": [
+  {
+   "id": "a-chasanim",
+   "he": "סינגלים לחתנים",
+   "en": "Singles for Chassanim",
+   "yi": "סינגלס פֿאַר חתנים"
+  },
+  {
+   "id": "a-yeshivos",
+   "he": "סינגלים לישיבות",
+   "en": "Yeshiva Singles",
+   "yi": "סינגלס פֿאַר ישיבות"
+  },
+  {
+   "id": "a-grammen",
+   "he": "גראמען",
+   "en": "Grammen",
+   "yi": "גראַמען"
+  },
+  {
+   "id": "a-kabbalas",
+   "he": "קבלת פנים",
+   "en": "Reception",
+   "yi": "קבלת־פּנים"
+  },
+  {
+   "id": "a-shonot",
+   "he": "שונות",
+   "en": "Misc",
+   "yi": "פֿאַרשידענעס"
+  }
+ ],
+ "about": {
+  "sample": true,
+  "he": "יוני שטיין – זמר שמביא איתו אנרגיה, שמחה והרבה אקשן לכל אירוע.\nמהניגון המרגש מתחת לחופה ועד מעגלי הריקודים הסוערים – יוני יודע לרגש, לסחוף ולהרים כל שמחה.\n\nכאן תמצאו את הסרטונים, השירים והרגעים הגדולים מהשמחות.",
+  "en": "Yoni Stein is a singer who brings energy, joy and a lot of action to every event.\nFrom the moving melody under the chuppah to the wildest dancing circles, Yoni knows how to move people, sweep them up and lift every simcha.\n\nHere you'll find the videos, the songs and the biggest moments from the simchas.",
+  "yi": "יוני שטיין – אַ זינגער וואָס ברענגט מיט זיך ענערגיע, שׂמחה און אַ סך אַקשן צו יעדן אירוע.\nפֿון דעם רירנדיקן ניגון אונטער דער חופּה ביז די שטורעמדיקע טענץ – יוני ווייסט ווי אַזוי צו רירן, מיטצורייסן און אויפֿהייבן יעדע שׂמחה.\n\nדאָ וועט איר געפֿינען די ווידעאָס, די לידער און די גרעסטע מאָמענטן פֿון די שׂמחות."
+ },
+ "settings": {
+  "email": "yonisteinsinger@gmail.com",
+  "wa": "",
+  "phone": ""
+ },
+ "busy": []
+}
