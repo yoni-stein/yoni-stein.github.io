@@ -99,7 +99,7 @@ nav a.l:hover{color:var(--ivory);background:rgba(232,180,76,.08)}
 .stats b{display:block;font:400 clamp(40px,5vw,58px)/1 Anton,'Secular One',sans-serif;color:var(--champ2)}
 .stats span{font-size:14px;color:var(--mute)}
 </style>
-<header class="hero" id="top"><div class="deco" aria-hidden="true">
+<header class="hero" id="top"><div class="wall" id="wall" aria-hidden="true"></div><div class="shade" aria-hidden="true"></div><div class="deco" aria-hidden="true">
  <div class="rings"><i></i><i></i><i></i></div>
  <div class="vinyl l"><span></span></div><div class="vinyl r"><span></span></div>
  <div class="eqs l"><i style="--d:-0.99s;--t:1.30s;--h:98%"></i><i style="--d:-0.68s;--t:1.15s;--h:88%"></i><i style="--d:-0.58s;--t:1.10s;--h:53%"></i><i style="--d:-1.12s;--t:1.10s;--h:68%"></i><i style="--d:-0.84s;--t:1.60s;--h:87%"></i><i style="--d:-0.46s;--t:1.68s;--h:45%"></i><i style="--d:-0.82s;--t:1.03s;--h:73%"></i><i style="--d:-0.24s;--t:1.29s;--h:35%"></i><i style="--d:-1.54s;--t:0.96s;--h:70%"></i><i style="--d:-0.54s;--t:1.18s;--h:93%"></i><i style="--d:-0.93s;--t:1.26s;--h:41%"></i><i style="--d:-1.51s;--t:1.28s;--h:38%"></i><i style="--d:-0.10s;--t:1.46s;--h:87%"></i><i style="--d:-0.46s;--t:1.21s;--h:74%"></i></div><div class="eqs r"><i style="--d:-0.04s;--t:1.27s;--h:51%"></i><i style="--d:-0.98s;--t:1.29s;--h:57%"></i><i style="--d:-1.23s;--t:1.00s;--h:61%"></i><i style="--d:-0.64s;--t:1.63s;--h:93%"></i><i style="--d:-0.13s;--t:1.26s;--h:100%"></i><i style="--d:-0.44s;--t:1.01s;--h:85%"></i><i style="--d:-1.38s;--t:1.12s;--h:83%"></i><i style="--d:-1.58s;--t:1.45s;--h:78%"></i><i style="--d:-1.53s;--t:1.02s;--h:52%"></i><i style="--d:-0.24s;--t:1.43s;--h:31%"></i><i style="--d:-0.78s;--t:1.37s;--h:63%"></i><i style="--d:-0.45s;--t:1.02s;--h:98%"></i><i style="--d:-0.59s;--t:1.35s;--h:46%"></i><i style="--d:-1.10s;--t:1.31s;--h:36%"></i></div>
@@ -148,8 +148,11 @@ section{padding-block:110px}
 </style>
 <section id="cats" class="page"><div class="wrap">
  <button class="back" type="button" data-home>→ לדף הבית</button>
- <div class="sh rv"><div class="orn"><b></b></div><h2>וידאו</h2><p>Video · ווידעא — בחרו קטגוריה</p></div>
- <div class="cats" id="catGrid"></div>
+ <div class="sh rv"><div class="orn"><b></b></div><h2>וידאו</h2><p>Video · ווידעא</p></div>
+ <div class="cats" id="catGrid" hidden></div>
+ <div class="chips achips vchips" id="vchips" role="toolbar" aria-label="סינון סרטונים"></div>
+ <div class="grid vgrid" id="vgrid"></div>
+ <p class="vempty" id="vempty" hidden>אין עדיין סרטונים כאן</p>
 </div></section>
 
 <style>
@@ -617,83 +620,112 @@ footer p{color:var(--mute);font-size:14px;margin:4px 0}
 .th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.7}
 .admo{margin-top:16px;background:none;border:0;color:var(--mute);font-size:13px;cursor:pointer;text-decoration:underline}
 </style>
-<div id="adm" hidden role="dialog" aria-label="ניהול"><div class="wrap">
- <div class="ah"><button class="back" id="admx" type="button">→ חזרה לאתר</button><span class="lg"><span lang="en" dir="ltr">Admin</span><b></b><span lang="yi">פֿאַרוואַלטונג</span></span></div>
- <div class="aban"><span class="spot l" aria-hidden="true"></span><span class="spot r" aria-hidden="true"></span><h2 class="atl">חדר הבקרה</h2><p>כאן מכניסים, מקטלגים ומסדרים את כל הסרטונים והשירים</p></div>
- <div class="ast" id="ast"></div>
- <div class="pan" id="setp">
-  <h3>הזמנות לאירועים</h3>
-  <div class="ag" style="margin:0">
-   <div>
-    <label>המייל שאליו יגיעו הפניות<input id="semail" type="email" dir="ltr" placeholder="name@gmail.com"></label>
-    <label>טלפון להצגה באתר<input id="sphone" dir="ltr" inputmode="tel" placeholder="050-1234567"></label>
-    <label>מספר וואטסאפ (לא חובה)<input id="swa" dir="ltr" inputmode="tel" placeholder="972501234567"></label>
-    <button class="btn p" type="button" id="ssave">שמירה</button><small id="sstat" role="status"></small>
-    <p class="hint" style="margin-top:12px">בפנייה הראשונה יגיע מ-FormSubmit מייל אישור למייל הזה. לוחצים בו על האישור, ומאז כל הפניות מגיעות ישר למייל.</p>
-   </div>
-   <div>
-    <label>סימון תאריך כתפוס<input id="bdate" type="date"></label>
-    <button class="btn s" type="button" id="badd">סימון כתפוס</button>
-    <ul class="cl" id="blist"></ul>
-   </div>
+<div id="adm" hidden role="dialog" aria-label="ניהול">
+ <div class="atop"><div class="wrap">
+  <div class="atb"><b class="atn">חדר הבקרה</b><span class="alv" id="alv"><i class="dot" id="ldot2"></i><span id="alvt">לא מחובר – השינויים נשמרים רק אצלך</span></span></div>
+  <button class="back" id="admx" type="button">→ חזרה לאתר</button>
+ </div>
+ <div class="wrap"><div class="atabs" role="tablist">
+  <button type="button" data-tab="items" aria-selected="true">סרטונים ושירים</button>
+  <button type="button" data-tab="cats">קטגוריות</button>
+  <button type="button" data-tab="book">הזמנות ופרטי קשר</button>
+  <button type="button" data-tab="about">אודות</button>
+  <button type="button" data-tab="sys">חיבור וגיבוי</button>
+ </div></div></div>
+ <div class="wrap abody">
+
+ <div class="apane" data-pane="items">
+  <div class="ast" id="ast"></div>
+  <div class="alay">
+   <aside class="aside">
+    <form class="pan" id="f">
+     <h3 id="fh">הוספת סרטון או שיר</h3>
+     <div class="seg" role="radiogroup" aria-label="סוג"><label><input type="radio" name="ftype" id="ftv" value="video" checked><span>וידאו</span></label><label><input type="radio" name="ftype" id="fts" value="short"><span>שורטס</span></label><label><input type="radio" name="ftype" id="fta" value="audio"><span>שיר</span></label></div>
+     <label>קישור – יוטיוב או דרייב<input id="fu" dir="ltr" placeholder="https://"></label>
+     <label>שם בעברית<input id="fhe" required></label>
+     <label>קטגוריה<select id="fc"></select></label>
+     <details class="more"><summary>שם באנגלית ובאידיש (לא חובה)</summary>
+      <label>Name in English<input id="fen" dir="ltr"></label>
+      <label>נאָמען אויף אידיש<input id="fyi"></label>
+     </details>
+     <div class="prev"><small>כך זה ייראה באתר</small><div id="fpv"></div></div>
+     <div class="r2"><button class="btn p" type="submit" id="fsb">הוספה</button><button class="btn s" type="button" id="fcl">ניקוי</button></div>
+     <small id="fs" role="status"></small>
+    </form>
+    <details class="pan more">
+     <summary>הוספה של הרבה סרטונים בבת אחת</summary>
+     <p class="hint">שורה לכל פריט: עברית | English | אידיש | קישור. הסוג והקטגוריה נלקחים מהטופס שלמעלה.</p>
+     <textarea id="bulk" rows="6" dir="auto" placeholder="שבע ברכות | Sheva Brachos | שבע ברכות | https://youtu.be/..."></textarea>
+     <div class="r2" style="margin-top:10px"><button class="btn s" type="button" id="bulkb">הוספת כל השורות</button></div>
+     <small id="bulks" role="status"></small>
+    </details>
+   </aside>
+   <section class="pan amain">
+    <div class="lh"><h3>כל הפריטים <span id="cnt"></span></h3><input id="aq" type="search" placeholder="חיפוש…" aria-label="חיפוש פריטים"><select id="af" aria-label="סינון"></select></div>
+    <div class="ig" id="ilist"></div>
+   </section>
   </div>
  </div>
- <div class="pan" id="abp">
-  <h3>הטקסט "עליי"</h3>
-  <div class="ag" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
-   <label>עברית<textarea id="abhe" rows="7"></textarea></label>
-   <label>English<textarea id="aben" rows="7" dir="ltr"></textarea></label>
-   <label>אידיש<textarea id="abyi" rows="7"></textarea></label>
-  </div>
-  <button class="btn p" type="button" id="absave">שמירת הטקסט</button><small id="abstat" role="status"></small>
- </div>
- <div class="pan live" id="livep">
-  <div class="lvh"><span class="dot" id="ldot"></span><h3 id="lst">פרסום אוטומטי לכולם</h3></div>
-  <p class="hint" id="lhint">חברו את חדר הבקרה ל-GitHub פעם אחת, ומאז כל סרטון שמוסיפים, משנים או מוחקים מתפרסם לבד באתר לכל המבקרים, תוך כדקה.</p>
-  <div id="lform">
-   <label>מפתח גישה מ-GitHub (Token)<input id="ghtok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..."></label>
-   <div class="r2"><button class="btn p" type="button" id="ghcon">חיבור</button><a class="btn s" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">יצירת מפתח ב-GitHub</a></div>
-  </div>
-  <div class="r2" id="lon" hidden><button class="btn p" type="button" id="ghpub">פרסום עכשיו</button><button class="btn s" type="button" id="ghoff">ניתוק</button></div>
-  <small id="lmsg" role="status"></small>
- </div>
- <div class="ag">
-  <form class="pan" id="f">
-   <h3 id="fh">הוספת פריט</h3>
-   <div class="seg" role="radiogroup" aria-label="סוג"><label><input type="radio" name="ftype" id="ftv" value="video" checked><span>וידאו</span></label><label><input type="radio" name="ftype" id="fts" value="short"><span>שורטס</span></label><label><input type="radio" name="ftype" id="fta" value="audio"><span>אודיו (שיר להורדה)</span></label></div>
-   <label>קטגוריה<select id="fc"></select></label>
-   <label>שם בעברית<input id="fhe" required></label>
-   <label>Name in English<input id="fen" dir="ltr"></label>
-   <label>נאָמען אויף אידיש<input id="fyi"></label>
-   <label>קישור – דרייב או יוטיוב<input id="fu" dir="ltr" placeholder="https://"></label>
-   <div class="prev"><small>תצוגה מקדימה</small><div id="fpv"></div></div>
-   <div class="r2"><button class="btn p" type="submit" id="fsb">הוספה</button><button class="btn s" type="button" id="fcl">ניקוי</button></div>
-   <small id="fs" role="status"></small>
-  </form>
-  <div class="pan">
-   <h3>הוספה מרובה</h3>
-   <p class="hint">שורה לכל פריט: עברית | English | אידיש | קישור. הסוג והקטגוריה נלקחים מהטופס שליד.</p>
-   <textarea id="bulk" rows="6" dir="auto" placeholder="שבע ברכות | Sheva Brachos | שבע ברכות | https://youtu.be/..."></textarea>
-   <div class="r2" style="margin-top:10px"><button class="btn s" type="button" id="bulkb">הוספת כל השורות</button></div>
-   <small id="bulks" role="status"></small>
+
+ <div class="apane" data-pane="cats" hidden>
+  <div class="pan narrow">
    <h3>קטגוריות</h3>
-   <div class="seg" role="radiogroup" aria-label="סוג קטגוריה" style="margin-bottom:10px"><label><input type="radio" name="ncty" value="video" checked><span>קטגוריית וידאו</span></label><label><input type="radio" name="ncty" value="audio"><span>קטגוריית אודיו</span></label></div>
+   <div class="seg" role="radiogroup" aria-label="סוג קטגוריה" style="margin-bottom:10px"><label><input type="radio" name="ncty" value="video" checked><span>קטגוריית וידאו</span></label><label><input type="radio" name="ncty" value="audio"><span>קטגוריית שירים</span></label></div>
    <div class="r3"><input id="nche" placeholder="עברית"><input id="ncen" placeholder="English" dir="ltr"><input id="ncyi" placeholder="אידיש"></div>
    <button class="btn s" type="button" id="ncb">הוספת קטגוריה</button>
    <ul class="cl" id="catl"></ul>
   </div>
  </div>
- <div class="pan">
-  <div class="lh"><h3>כל הפריטים <span id="cnt"></span></h3><input id="aq" type="search" placeholder="חיפוש…" aria-label="חיפוש פריטים"><select id="af" aria-label="סינון"></select></div>
-  <div class="il" id="ilist"></div>
+
+ <div class="apane" data-pane="book" hidden>
+  <div class="pan narrow" id="setp">
+   <h3>לאן יגיעו הפניות</h3>
+   <label>המייל שאליו יגיעו הפניות<input id="semail" type="email" dir="ltr" placeholder="name@gmail.com"></label>
+   <label>טלפון להצגה באתר<input id="sphone" dir="ltr" inputmode="tel" placeholder="050-1234567"></label>
+   <label>מספר וואטסאפ (לא חובה)<input id="swa" dir="ltr" inputmode="tel" placeholder="972501234567"></label>
+   <button class="btn p" type="button" id="ssave">שמירה</button><small id="sstat" role="status"></small>
+   <p class="hint" style="margin-top:12px">בפנייה הראשונה יגיע מ-FormSubmit מייל אישור למייל הזה. לוחצים בו על האישור, ומאז כל הפניות מגיעות ישר למייל.</p>
+  </div>
+  <div class="pan narrow">
+   <h3>תאריכים תפוסים ביומן</h3>
+   <label>סימון תאריך כתפוס<input id="bdate" type="date"></label>
+   <button class="btn s" type="button" id="badd">סימון כתפוס</button>
+   <ul class="cl" id="blist"></ul>
+  </div>
  </div>
- <div class="pan">
-  <h3>הורדה וגיבוי</h3>
-  <p class="hint">גיבוי של כל הנתונים, למקרה הצורך.</p>
-  <div class="r2"><button class="btn s" type="button" id="dlb">הורדת האתר כקובץ</button><button class="btn s" type="button" id="cpb">העתקת הנתונים</button><button class="btn s" type="button" id="rsb">טעינה מחדש מהאתר</button></div>
-  <small id="acts" role="status"></small>
+
+ <div class="apane" data-pane="about" hidden>
+  <div class="pan" id="abp">
+   <h3>הטקסט בדף "אודות"</h3>
+   <div class="ag" style="margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">
+    <label>עברית<textarea id="abhe" rows="9"></textarea></label>
+    <label>English<textarea id="aben" rows="9" dir="ltr"></textarea></label>
+    <label>אידיש<textarea id="abyi" rows="9"></textarea></label>
+   </div>
+   <button class="btn p" type="button" id="absave">שמירת הטקסט</button><small id="abstat" role="status"></small>
+  </div>
  </div>
-</div></div>
+
+ <div class="apane" data-pane="sys" hidden>
+  <div class="pan live narrow" id="livep">
+   <div class="lvh"><span class="dot" id="ldot"></span><h3 id="lst">פרסום אוטומטי לכולם</h3></div>
+   <p class="hint" id="lhint">חברו את חדר הבקרה ל-GitHub פעם אחת, ומאז כל סרטון שמוסיפים, משנים או מוחקים מתפרסם לבד באתר לכל המבקרים, תוך כדקה.</p>
+   <div id="lform">
+    <label>מפתח גישה מ-GitHub (Token)<input id="ghtok" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..."></label>
+    <div class="r2"><button class="btn p" type="button" id="ghcon">חיבור</button><a class="btn s" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">יצירת מפתח ב-GitHub</a></div>
+   </div>
+   <div class="r2" id="lon" hidden><button class="btn p" type="button" id="ghpub">פרסום עכשיו</button><button class="btn s" type="button" id="ghoff">ניתוק</button></div>
+   <small id="lmsg" role="status"></small>
+  </div>
+  <div class="pan narrow">
+   <h3>הורדה וגיבוי</h3>
+   <p class="hint">גיבוי של כל הנתונים, למקרה הצורך.</p>
+   <div class="r2"><button class="btn s" type="button" id="dlb">הורדת האתר כקובץ</button><button class="btn s" type="button" id="cpb">העתקת הנתונים</button><button class="btn s" type="button" id="rsb">טעינה מחדש מהאתר</button></div>
+   <small id="acts" role="status"></small>
+  </div>
+ </div>
+ </div>
+</div>
 <style>
 /* ===== STAGE THEME: royal violet, magenta light & gold ===== */
 :root{color-scheme:dark;--bg:#1c1440;--bg2:#251a52;--ivory:#fbf4ea;--champ:#f2b84b;--champ2:#ffd98a;--mute:#b8acd6;--line:rgba(255,205,120,.22);--glass:rgba(42,30,92,.55)}
@@ -854,6 +886,96 @@ nav .in{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!im
 @keyframes note2{0%{translate:0 0;opacity:0;rotate:-10deg}12%{opacity:.4}80%{opacity:.25}100%{translate:30px -95vh;opacity:0;rotate:12deg}}
 @media (prefers-reduced-motion:reduce){.hero .deco *{animation:none!important}}
 .badu{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center;background:#120c2e}.badu b{font-size:20px;color:#ffd98a}.badu span{font-size:14px;color:rgba(255,255,255,.7);line-height:1.6}
+
+/* videos page: small filter chips + one grid with everything */
+#cats .sh{margin-bottom:16px}#cats .sh .orn{display:none}#cats .back{margin-bottom:0}
+.vgrid .vc .pl{scale:.75}
+#cats .sh h2{font-size:clamp(34px,5vw,52px)}
+.vchips{margin:0 auto 26px}
+.vchips button{min-height:34px;padding:0 14px;font-size:14px}
+.vchips button i{font-style:normal;font-size:12px;opacity:.65;margin-inline-start:6px}
+.vgrid{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.vgrid .vc h4{font-size:16px!important;line-height:1.3}
+.vgrid .vc .vi{padding:10px 12px 12px}
+.vgrid .vc .vi p{font-size:12px}
+.vgrid .vc .lg,.vgrid .vc .tl{font-size:11px}
+.vgrid .vc .tg{font-size:11px;padding:3px 9px}
+.vgrid .vc .sht{position:absolute;bottom:8px;left:8px;z-index:3;font-size:10px;letter-spacing:.08em;padding:3px 8px;border-radius:20px;background:rgba(10,6,30,.7);color:#ffd98a;border:1px solid rgba(255,217,138,.4)}
+.vempty{text-align:center;color:var(--mute);padding:40px 0}
+@media(max-width:560px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.vchips{justify-content:flex-start;flex-wrap:nowrap;border-radius:24px}}
+
+/* ===== ADMIN v2: tabs, clear layout, thumbnails ===== */
+#adm{padding:0 0 60px!important;background:#150f33!important;backdrop-filter:none!important}
+#adm .atop{position:sticky;top:0;z-index:5;background:rgba(21,15,51,.96);border-bottom:1px solid rgba(255,217,138,.14);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#adm .atop>.wrap:first-child{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:14px;padding-bottom:8px}
+#adm .atb{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+#adm .atn{font:400 26px/1 'Secular One',sans-serif;color:#ffd98a}
+#adm .alv{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);padding:6px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.1);cursor:pointer}
+#adm .alv.on{color:#bff0c8;border-color:rgba(120,220,150,.35)}
+#adm .back{min-height:40px;padding:0 16px;font-size:14px}
+#adm .atabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:0}
+#adm .atabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--mute);font:500 15px Heebo,sans-serif;padding:12px 16px;cursor:pointer}
+#adm .atabs button:hover{color:var(--ivory)}
+#adm .atabs button[aria-selected=true]{color:#ffd98a;border-bottom-color:#f2b84b}
+#adm .abody{padding-top:22px}
+#adm .apane[hidden]{display:none!important}
+#adm .pan{padding:20px!important;border-radius:18px!important;margin-bottom:16px;background:rgba(36,26,82,.7)!important;box-shadow:none!important;border:1px solid rgba(255,217,138,.12)!important}
+#adm .pan h3{font:400 20px/1.2 'Secular One',sans-serif;color:var(--ivory);margin:0 0 14px}
+#adm .narrow{max-width:640px}
+#adm .ast{display:flex!important;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+#adm .ast span{font-size:14px;color:var(--mute);padding:7px 14px;border-radius:20px;background:rgba(36,26,82,.7);border:1px solid rgba(255,217,138,.12)}
+#adm .ast b{font:600 16px Heebo,sans-serif;color:#ffd98a;display:inline}
+#adm .ast .warn b{color:#f0a08a}
+#adm .alay{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+#adm .aside{position:sticky;top:120px}
+#adm .amain{min-height:60vh}
+#adm details.more summary{cursor:pointer;color:var(--champ2);font-size:14px;margin:2px 0 12px;list-style:none}
+#adm details.more summary::before{content:"+ ";}
+#adm details.more[open] summary::before{content:"− "}
+#adm details.pan.more summary{margin:0}
+#adm details.pan.more[open] summary{margin-bottom:12px}
+#adm .lh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+#adm .lh h3{margin:0 0 0 auto}
+#adm .lh input,#adm .lh select{width:auto!important;flex:1 1 160px;min-height:40px!important}
+#adm .ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+#adm .ic{border-radius:14px;overflow:hidden;background:rgba(20,13,50,.7);border:1px solid rgba(255,217,138,.1);display:flex;flex-direction:column;transition:border-color .2s}
+#adm .ic:hover{border-color:rgba(255,217,138,.4)}
+#adm .ic.miss{border-color:rgba(240,160,138,.35)}
+#adm .ith{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2c1f66,#1a1240);display:grid;place-items:center;overflow:hidden}
+#adm .ith[data-play]{cursor:pointer}
+#adm .ith img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#adm .inote{font-size:34px;color:#ffd98a;opacity:.7}
+#adm .ity{position:absolute;top:6px;right:6px;font-size:11px;padding:3px 8px;border-radius:10px;background:rgba(10,6,30,.78);color:#ffd98a}
+#adm .ity.sh{color:#ffb4e0}#adm .ity.au{color:#b9d4ff}
+#adm .ipl{position:relative;width:40px;height:40px;border-radius:50%;background:rgba(10,6,30,.6);border:1px solid rgba(255,217,138,.6);opacity:0;transition:.2s}
+#adm .ipl::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-block:7px solid transparent;border-inline-end:11px solid #ffd98a;translate:-1px 0}
+#adm .ith:hover .ipl{opacity:1}
+#adm .inol{position:relative;font-size:12px;color:#f0a08a}
+#adm .ib{padding:10px 12px 4px;flex:1}
+#adm .ib b{display:block;font-size:14px;line-height:1.35;color:var(--ivory)}
+#adm .ib small{margin:4px 0 0!important;color:var(--mute)!important;font-size:12px!important;min-height:0!important}
+#adm .ia{display:flex;gap:6px;padding:8px 12px 12px}
+#adm .ia .mini{flex:1}
+#adm .il{display:none}
+#adm .ia .mini{min-height:32px!important;padding:0 10px!important;font-size:13px!important;border-radius:10px}
+#adm .prev #fpv{max-width:240px;margin:auto}
+#adm .prev #fpv .vc h4{font-size:16px!important}
+#adm .back{white-space:nowrap}
+@media(max-width:600px){#adm .alv span{display:none}#adm .alv{padding:6px}#adm .prev{display:none}#adm .atop>.wrap:first-child{padding-top:10px}}
+@media(max-width:900px){#adm .alay{grid-template-columns:1fr}#adm .aside{position:static}#adm .ig{grid-template-columns:repeat(2,minmax(0,1fr))}#adm .atn{font-size:20px}#adm .alv{font-size:12px}}
+
+/* hero: moving wall of real video thumbnails */
+.hero .wall{position:absolute;inset:-10% -20%;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:16px;rotate:-7deg;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+.hero.haswall .wall{opacity:.5}
+
+.wrow{display:flex;gap:16px;width:max-content;animation:wmove var(--sp,90s) linear infinite;will-change:transform}
+.wrow:nth-child(2){animation-direction:reverse}
+.wrow span{flex:none;width:clamp(200px,22vw,340px);aspect-ratio:16/9;border-radius:16px;background:#1a1240 center/cover no-repeat;box-shadow:0 10px 30px rgba(0,0,0,.4);border:1px solid rgba(255,217,138,.12)}
+@keyframes wmove{to{transform:translateX(50%)}}
+.hero .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(55% 60% at 50% 48%,rgba(22,14,54,.92) 0,rgba(22,14,54,.72) 45%,rgba(22,14,54,.35) 75%,rgba(22,14,54,.55) 100%),linear-gradient(180deg,rgba(22,15,54,.9),transparent 22%,transparent 70%,#1a1240 100%)}
+.hero.haswall .vinyl,.hero.haswall .rings{display:none!important}
+@media(max-width:700px){.hero.haswall .wall{opacity:.4}.wrow span{width:170px}}
+@media (prefers-reduced-motion:reduce){.wrow{animation:none}}
 </style>
 <script id="data" type="application/json">{"cats": [{"id": "kabbalas", "he": "קבלת פנים", "en": "Reception", "yi": "קבלת־פּנים", "d": "השירה והאווירה בפתיחת השמחה", "h": "rgba(170,120,50,.5)"}, {"id": "chuppah", "he": "חופה", "en": "Chuppah", "yi": "חופּה", "d": "הרגעים הקדושים מתחת לחופה", "h": "rgba(46,120,92,.55)"}, {"id": "dancing", "he": "ריקודים", "en": "Dancing", "yi": "טענץ", "d": "מעגלי ריקוד וסטים סוחפים", "h": "rgba(190,140,50,.5)"}, {"id": "vlog", "he": "ולוג", "en": "Vlog", "yi": "וולאָג", "d": "סרט שלם מהשטח – מסתובבים בין המקומות ורואים איך היה", "h": "rgba(60,90,130,.5)"}], "items": [{"id": "r2", "type": "video", "cat": "dancing", "he": "יוני שטיין & יוסי טכובר & אהרן גורדון", "en": "Yoni Stein & Yossi Tchuver & Aharon Gordon", "yi": "", "url": "https://www.youtube.com/watch?v=5Fp1pr0W45o", "feat": true}, {"id": "r1", "type": "video", "cat": "vlog", "he": "א שבת אין צפת", "en": "A Shabbos in Tzfas", "yi": "אַ שבת אין צפֿת", "url": "https://drive.google.com/file/d/10Q2Uc1Kbok1p1uzvjXuG2mIw8xQGms_H/view", "feat": false}], "acats": [{"id": "a-chasanim", "he": "סינגלים לחתנים", "en": "Singles for Chassanim", "yi": "סינגלס פֿאַר חתנים"}, {"id": "a-yeshivos", "he": "סינגלים לישיבות", "en": "Yeshiva Singles", "yi": "סינגלס פֿאַר ישיבות"}, {"id": "a-grammen", "he": "גראמען", "en": "Grammen", "yi": "גראַמען"}, {"id": "a-kabbalas", "he": "קבלת פנים", "en": "Reception", "yi": "קבלת־פּנים"}, {"id": "a-shonot", "he": "שונות", "en": "Misc", "yi": "פֿאַרשידענעס"}]}</script>
 <script>
@@ -878,7 +1000,7 @@ async function loadShared(){
  if(x){D=x;renderAll();route();if(!adm.hidden)renderAdm()}
 }
 let pubT=null,pubBusy=false,pubAgain=false;
-const live=(st,msg)=>{const d=$('ldot');if(d)d.className='dot'+(st?' '+st:'');if(msg!=null&&$('lmsg'))$('lmsg').textContent=msg};
+const live=(st,msg)=>{const d=$('ldot');if(d)d.className='dot'+(st?' '+st:'');const d2=$('ldot2');if(d2)d2.className='dot'+(st?' '+st:'');if(msg!=null&&$('lmsg'))$('lmsg').textContent=msg};
 async function publish(){
  if(!tok){live('','לא מחובר – השינויים נשמרים רק אצלך. חברו את GitHub כדי שכולם יראו.');return}
  if(pubBusy){pubAgain=true;return}pubBusy=true;live('busy','מפרסם לאתר…');
@@ -1110,12 +1232,35 @@ $('cform').addEventListener('submit',async e=>{e.preventDefault();const m=(t,c)=
 {const nv=$('nav'),bg=$('burger');bg.addEventListener('click',()=>{const o=nv.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
  $('nl').addEventListener('click',e=>{if(e.target.closest('a')){nv.classList.remove('open');bg.setAttribute('aria-expanded',false)}});
  addEventListener('scroll',()=>nv.classList.toggle('scd',scrollY>20),{passive:true})}
+
+let vcur='all';
+function renderVids(){
+ const all=D.items.filter(x=>isV(x)||isS(x));
+ const n=f=>all.filter(f).length;
+ const opts=[{id:'all',he:'הכול',c:all.length},...D.cats.map(c=>({id:c.id,he:c.he,c:n(x=>x.cat===c.id)})).filter(o=>o.c),{id:'shorts',he:'שורטס',c:n(isS)}].filter(o=>o.id==='all'||o.c);
+ if(!opts.some(o=>o.id===vcur))vcur='all';
+ $('vchips').innerHTML=opts.map(o=>`<button type="button" data-vc="${esc(o.id)}" aria-pressed="${o.id===vcur}">${esc(o.he)}<i>${o.c}</i></button>`).join('');
+ const L=all.filter(x=>vcur==='all'||(vcur==='shorts'?isS(x):x.cat===vcur));
+ $('vgrid').innerHTML=L.map(v=>isS(v)?card(v).replace('<div class="th">','<div class="th"><span class="sht">SHORTS</span>'):card(v)).join('');
+ $('vempty').hidden=!!L.length;
+}
+document.addEventListener('click',e=>{const b=e.target.closest('#vchips button');if(!b)return;vcur=b.dataset.vc;renderVids()});
+
+function renderWall(){
+ const T=[...new Set(D.items.filter(x=>!isA(x)&&x.url).map(x=>{const y=yt(x.url);return y?'https://i.ytimg.com/vi/'+y+'/hqdefault.jpg':''}).filter(Boolean))];
+ const h=document.querySelector('.hero'),w=$('wall');if(!w)return;
+ if(T.length<3){w.innerHTML='';h.classList.remove('haswall');return}
+ let pool=[];while(pool.length<8)pool=pool.concat(T);
+ const row=(k)=>{const r=pool.slice(k%pool.length).concat(pool.slice(0,k%pool.length));const html=r.map(u=>`<span style="background-image:url('${u}')"></span>`).join('');return `<div class="wrow" style="--sp:${80+k*12}s">${html}${html}</div>`};
+ w.innerHTML=row(0)+row(3)+row(5);
+ let n=0;const need=Math.min(T.length,4);T.slice(0,need).forEach(u=>{const i=new Image();i.onload=()=>{if(++n>=Math.min(need,3))h.classList.add('haswall')};i.src=u});
+}
 function renderAll(){
  const vids=D.items.filter(isV);
  $('sV').textContent=vids.length;$('sS').textContent=D.items.filter(isA).length;$('sC').textContent=D.cats.length;
  const w=["Yoni's Vibe",...D.cats.flatMap(c=>[c.he,c.en,c.yi])].filter(Boolean).map(x=>`<span${/^[\x00-\x7f]+$/.test(x)?' lang="en"':''}>${esc(x)}</span><b></b>`).join('');if($('tick'))$('tick').innerHTML=w+w;
  cg.innerHTML=D.cats.map(c=>{const n=D.items.filter(x=>x.cat===c.id&&isV(x)).length;return `<div class="cat rv" role="button" tabindex="0" data-c="${esc(c.id)}"><div><span class="m">${esc((c.he||' ')[0])}</span><h3>${esc(c.he)}</h3><div class="lg"><span lang="en" dir="ltr">${esc(c.en)}</span><b></b><span lang="yi">${esc(c.yi)}</span></div><p>${esc(c.d||'')}</p><div class="c"><span>${n} סרטונים · כניסה</span><i>←</i></div></div></div>`}).join('');
- renderShorts();renderAbout();renderCal();renderContact();
+ renderVids();renderWall();renderShorts();renderAbout();renderCal();renderContact();
  {const LV=vids.filter(x=>x.url).slice(0,3);$('latestg').innerHTML=LV.map(v=>card(v)).join('');$('latest').hidden=!LV.length}
  renderSongs();setTimeout(checkShorts,0);
  if(cur&&!D.cats.some(c=>c.id===cur)){location.hash='videos'}else if(cur)renderCat();
@@ -1150,17 +1295,25 @@ function preview(){const it={type:ftype(),cat:$('fc').value,he:$('fhe').value.tr
 $('f').addEventListener('input',preview);$('f').addEventListener('change',e=>{if(e.target.name==='ftype')renderAdm();else preview()});
 function renderAdm(){
  const V=D.items.filter(isV).length,SH=D.items.filter(isS).length,AU=D.items.filter(isA).length,miss=D.items.filter(x=>!x.url).length;
- $('ast').innerHTML=`<div><b>${V}</b><span>סרטונים</span></div><div><b>${SH}</b><span>שורטס</span></div><div><b>${AU}</b><span>שירים</span></div><div><b>${D.cats.length}</b><span>קטגוריות</span></div><div class="${miss?'warn':''}"><b>${miss}</b><span>ממתינים לקישור</span></div>`;
+ $('ast').innerHTML=`<span><b>${V}</b> סרטונים</span><span><b>${SH}</b> שורטס</span><span><b>${AU}</b> שירים</span>${miss?`<span class="warn"><b>${miss}</b> חסר קישור</span>`:''}`;
 const fillFc=()=>{const fc=$('fc'),keep=fc.value,list=ftype()==='audio'?D.acats:D.cats;fc.innerHTML=list.map(c=>`<option value="${esc(c.id)}">${esc(c.he)} · ${esc(c.en)}</option>`).join('');if(list.some(c=>c.id===keep))fc.value=keep};fillFc();
  const af=$('af'),k2=af.value;af.innerHTML='<option value="">כל הקטגוריות</option><option value="@video">וידאו בלבד</option><option value="@short">שורטס בלבד</option><option value="@audio">אודיו בלבד</option>'+D.cats.map(c=>`<option value="${esc(c.id)}">וידאו: ${esc(c.he)}</option>`).join('')+D.acats.map(c=>`<option value="${esc(c.id)}">אודיו: ${esc(c.he)}</option>`).join('');af.value=k2;if(af.value!==k2)af.value='';
  $('catl').innerHTML=[...D.cats.map(c=>({...c,k:'וידאו'})),...D.acats.map(c=>({...c,k:'אודיו'}))].map(c=>{const n=D.items.filter(x=>x.cat===c.id).length;return `<li><span class="ty">${c.k}</span><div><b>${esc(c.he)}</b><span>${esc(c.en)} · ${esc(c.yi)} · ${n} פריטים</span></div>${n?'':`<button class="mini del" data-dc="${esc(c.id)}">מחיקה</button>`}</li>`}).join('');
  const s=$('aq').value.trim().toLowerCase(),f=af.value;
  const L=D.items.filter(x=>(!f||(f==='@video'?isV(x):f==='@short'?isS(x):f==='@audio'?isA(x):x.cat===f))&&(!s||[x.he,x.en,x.yi].join(' ').toLowerCase().includes(s)));
  $('cnt').textContent=`(${L.length})`;
- $('ilist').innerHTML=L.map(x=>`<div class="it"><span class="ty${isV(x)?'':' au'}">${isA(x)?'אודיו':isS(x)?'שורטס':'וידאו'}</span><div><b>${esc(x.he)}</b><small>${esc([x.en,x.yi].filter(Boolean).join(' · ')||'—')} · ${esc(catOf(x.cat).he)} · ${srcName(x.url)}</small></div><button class="mini" data-ed="${esc(x.id)}">עריכה</button><button class="mini del" data-di="${esc(x.id)}">מחיקה</button></div>`).join('')||'<p class="hint">אין פריטים</p>';preview();
+ $('ilist').innerHTML=L.map(x=>{const y=yt(x.url),dm=!y&&(x.url||'').match(/[-\w]{25,}/),th=isA(x)?'<span class="inote">♫</span>':y?`<img src="https://i.ytimg.com/vi/${y}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()">`:dm?`<img src="https://drive.google.com/thumbnail?id=${dm[0]}&sz=w400" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:'';
+  const ty=isA(x)?'שיר':isS(x)?'שורטס':x.type==='short'?'שורטס רחב · מוצג בסרטונים':'וידאו';
+  return `<div class="ic${x.url?'':' miss'}"><div class="ith"${x.url?` data-play="${esc(x.url)}" data-t="${esc(x.he)}"${isA(x)?' data-au="1"':''} role="button" tabindex="0" aria-label="צפייה"`:''}>${th}<span class="ity${isA(x)?' au':isS(x)?' sh':''}">${ty}</span>${x.url?'<span class="ipl"></span>':'<span class="inol">חסר קישור</span>'}</div><div class="ib"><b>${esc(x.he)}</b><small>${esc(catOf(x.cat).he)} · ${srcName(x.url)}</small></div><div class="ia"><button class="mini" type="button" data-ed="${esc(x.id)}">עריכה</button><button class="mini del" type="button" data-di="${esc(x.id)}">מחיקה</button></div></div>`}).join('')||'<p class="hint">אין פריטים</p>';preview();
 }
 $('aq').addEventListener('input',renderAdm);$('af').addEventListener('change',renderAdm);
-const clearF=()=>{edit=null;$('f').reset();$('fh').textContent='הוספת פריט';$('fsb').textContent='הוספה'};
+
+function admTab(t){document.querySelectorAll('#adm .atabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));document.querySelectorAll('#adm .apane').forEach(p=>p.hidden=p.dataset.pane!==t)}
+document.querySelector('#adm .atabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b){admTab(b.dataset.tab);$('adm').scrollTop=0}});
+function admLiveText(){const t=$('alvt');if(!t)return;const on=!!(typeof tok!=='undefined'&&tok);t.textContent=on?'מחובר – כל שינוי מתפרסם לכולם':'לא מחובר – השינויים נשמרים רק אצלך';$('alv').classList.toggle('on',on)}
+setInterval(admLiveText,1500);admLiveText();
+$('alv').addEventListener('click',()=>admTab('sys'));
+const clearF=()=>{edit=null;$('f').reset();$('fh').textContent='הוספת סרטון או שיר';$('fsb').textContent='הוספה'};
 $('fcl').addEventListener('click',clearF);
 $('f').addEventListener('submit',e=>{e.preventDefault();
  const it={type:ftype(),cat:$('fc').value,he:$('fhe').value.trim(),en:$('fen').value.trim(),yi:$('fyi').value.trim(),url:$('fu').value.trim(),feat:false};
@@ -1177,7 +1330,7 @@ $('ncb').addEventListener('click',()=>{const he=$('nche').value.trim();if(!he)re
  const au=document.querySelector('input[name=ncty]:checked')?.value==='audio';(au?D.acats:D.cats).push({id:nid(au?'a-':'c'),he,en:$('ncen').value.trim(),yi:$('ncyi').value.trim(),d:'',h:'rgba(120,100,60,.5)'});['nche','ncen','ncyi'].forEach(i=>$(i).value='');commit()});
 const arm=(b,fn)=>{if(b.classList.contains('arm')){fn();return}b.classList.add('arm');b.dataset.o=b.textContent;b.textContent='בטוח?';setTimeout(()=>{if(b.isConnected){b.classList.remove('arm');b.textContent=b.dataset.o}},3000)};
 adm.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.ed){const x=D.items.find(i=>i.id===b.dataset.ed);if(!x)return;edit=x.id;$(tid(x.type)).checked=true;$('fc').value=x.cat;$('fhe').value=x.he;$('fen').value=x.en||'';$('fyi').value=x.yi||'';$('fu').value=x.url||'';$('fh').textContent='עריכת פריט';$('fsb').textContent='שמירת שינויים';$('f').scrollIntoView({behavior:'smooth'});$('fhe').focus()}
+ if(b.dataset.ed){const x=D.items.find(i=>i.id===b.dataset.ed);if(!x)return;edit=x.id;$(tid(x.type)).checked=true;$('fc').value=x.cat;$('fhe').value=x.he;$('fen').value=x.en||'';$('fyi').value=x.yi||'';$('fu').value=x.url||'';$('fh').textContent='עריכת פריט';$('fsb').textContent='שמירת שינויים';admTab('items');$('f').scrollIntoView({behavior:'smooth',block:'start'});$('fhe').focus()}
  if(b.dataset.di)arm(b,()=>{D.items=D.items.filter(i=>i.id!==b.dataset.di);if(edit===b.dataset.di)clearF();commit()});
  if(b.dataset.dc)arm(b,()=>{D.cats=D.cats.filter(c=>c.id!==b.dataset.dc);D.acats=D.acats.filter(c=>c.id!==b.dataset.dc);commit()});
  if(b.id==='rsb'){loadShared().then(()=>say('acts','נטען מחדש מהאתר'))}
