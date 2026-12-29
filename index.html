@@ -41,7 +41,7 @@ nav a.l:hover{color:var(--ivory);background:rgba(232,180,76,.08)}
 @media(max-width:560px){nav a.l{padding:10px 10px}nav .brand{padding-inline:10px 6px;font-size:19px}}
 </style>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
-<nav id="nav"><div class="in"><a class="brand" href="#top" lang="en" dir="ltr">Yoni's Vibe</a><div class="links" id="nl"><a class="l" href="#videos">וידאו</a><a class="l" href="#audio">שירים</a><a class="l" href="#about">אודות</a><a class="l" href="#contact">צור קשר</a><a class="l" href="#book">הזמנות</a></div><button class="burger" id="burger" type="button" aria-label="תפריט" aria-expanded="false"><i></i><i></i><i></i></button></div></nav>
+<nav id="nav"><div class="in"><a class="brand" href="#top" lang="en" dir="ltr">Yoni's Vibe</a><div class="links" id="nl"><a class="l" href="#videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span>וידאו</span></a><a class="l" href="#audio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>שירים</span></a><a class="l" href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>אודות</span></a><a class="l" href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>צור קשר</span></a><a class="l" href="#book"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>הזמנות</span></a></div><button class="burger" id="burger" type="button" aria-label="תפריט" aria-expanded="false"><i></i><i></i><i></i></button></div></nav>
 
 <style>
 .hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:130px 0 70px;position:relative}
@@ -976,6 +976,18 @@ nav .in{backdrop-filter:blur(8px)!important;-webkit-backdrop-filter:blur(8px)!im
 .hero.haswall .vinyl,.hero.haswall .rings{display:none!important}
 @media(max-width:700px){.hero.haswall .wall{opacity:.4}.wrow span{width:170px}}
 @media (prefers-reduced-motion:reduce){.wrow{animation:none}}
+
+/* nav buttons: bigger, equal, elegant */
+nav .links{gap:8px!important}
+nav a.l{display:inline-flex!important;align-items:center;gap:9px;font:400 18px/1 'Secular One',sans-serif!important;color:#f1e8ff!important;padding:12px 20px!important;border-radius:16px!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))!important;border:1px solid rgba(255,217,138,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 6px 18px rgba(8,2,30,.25);transition:color .25s,border-color .25s,background .25s,transform .25s,box-shadow .25s}
+nav a.l svg{width:19px;height:19px;flex:none;fill:none;stroke:#ffd98a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+nav a.l[href="#videos"] svg path{fill:#ffd98a;stroke:none}
+nav a.l:hover{color:#fff!important;border-color:rgba(255,217,138,.6);background:linear-gradient(180deg,rgba(255,217,138,.16),rgba(255,217,138,.05))!important;transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 10px 26px rgba(242,184,75,.2)}
+nav a.l[aria-current=page]{color:#1c1440!important;border-color:transparent;background:linear-gradient(135deg,#fff0c4,#f2b84b 60%,#e09a2b)!important;box-shadow:0 8px 22px rgba(242,184,75,.32)}
+nav a.l[aria-current=page] svg{stroke:#1c1440}
+nav a.l[aria-current=page][href="#videos"] svg path{fill:#1c1440}
+@media(max-width:1100px) and (min-width:901px){nav a.l{font-size:16px!important;padding:11px 14px!important;gap:7px}nav .links{gap:5px!important}}
+@media(max-width:900px){nav a.l{display:flex!important;padding:16px 18px!important;font-size:19px!important;gap:12px}nav a.l svg{width:21px;height:21px}nav .links{gap:8px!important}}
 </style>
 <script id="data" type="application/json">{"cats": [{"id": "kabbalas", "he": "קבלת פנים", "en": "Reception", "yi": "קבלת־פּנים", "d": "השירה והאווירה בפתיחת השמחה", "h": "rgba(170,120,50,.5)"}, {"id": "chuppah", "he": "חופה", "en": "Chuppah", "yi": "חופּה", "d": "הרגעים הקדושים מתחת לחופה", "h": "rgba(46,120,92,.55)"}, {"id": "dancing", "he": "ריקודים", "en": "Dancing", "yi": "טענץ", "d": "מעגלי ריקוד וסטים סוחפים", "h": "rgba(190,140,50,.5)"}, {"id": "vlog", "he": "ולוג", "en": "Vlog", "yi": "וולאָג", "d": "סרט שלם מהשטח – מסתובבים בין המקומות ורואים איך היה", "h": "rgba(60,90,130,.5)"}], "items": [{"id": "r2", "type": "video", "cat": "dancing", "he": "יוני שטיין & יוסי טכובר & אהרן גורדון", "en": "Yoni Stein & Yossi Tchuver & Aharon Gordon", "yi": "", "url": "https://www.youtube.com/watch?v=5Fp1pr0W45o", "feat": true}, {"id": "r1", "type": "video", "cat": "vlog", "he": "א שבת אין צפת", "en": "A Shabbos in Tzfas", "yi": "אַ שבת אין צפֿת", "url": "https://drive.google.com/file/d/10Q2Uc1Kbok1p1uzvjXuG2mIw8xQGms_H/view", "feat": false}], "acats": [{"id": "a-chasanim", "he": "סינגלים לחתנים", "en": "Singles for Chassanim", "yi": "סינגלס פֿאַר חתנים"}, {"id": "a-yeshivos", "he": "סינגלים לישיבות", "en": "Yeshiva Singles", "yi": "סינגלס פֿאַר ישיבות"}, {"id": "a-grammen", "he": "גראמען", "en": "Grammen", "yi": "גראַמען"}, {"id": "a-kabbalas", "he": "קבלת פנים", "en": "Reception", "yi": "קבלת־פּנים"}, {"id": "a-shonot", "he": "שונות", "en": "Misc", "yi": "פֿאַרשידענעס"}]}</script>
 <script>
@@ -1376,6 +1388,9 @@ renderAll();route();loadShared();
  addEventListener('scroll',()=>{if(!raf)y=t=scrollY},{passive:true});
  addEventListener('hashchange',stop);addEventListener('keydown',stop);addEventListener('mousedown',stop);
 })();
+
+function navCur(){const h=(location.hash||'').slice(1);const v=h.startsWith('cat-')?'videos':h==='cats'?'videos':h;document.querySelectorAll('#nl a.l').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
+addEventListener('hashchange',navCur);navCur();
 </script>
 </body>
 </html>
