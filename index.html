@@ -1211,6 +1211,11 @@ html[lang=en] .vc h4,html[lang=en] .sht2 b{font-family:'Secular One',Heebo,sans-
 .rvk .rvn span{font-size:14px;color:#e6dcf7}
 .rvk .rvn small{font-size:12.5px;color:#bfb2da}
 @media(max-width:700px){.rvk,.rvk.alt{width:100%;margin:0;min-height:260px}}
+
+.rvk .rvsh{background:linear-gradient(160deg,rgba(62,42,128,.9),rgba(30,20,72,.95))!important}
+.rvk.alt .rvsh{background:linear-gradient(200deg,rgba(80,36,110,.9),rgba(30,20,72,.95))!important}
+.rvk{min-height:0!important}
+.rvk p{text-shadow:none}
 </style>
 <script id="data" type="application/json">{"cats": [{"id": "kabbalas", "he": "קבלת פנים", "en": "Reception", "yi": "קבלת־פּנים", "d": "השירה והאווירה בפתיחת השמחה", "h": "rgba(170,120,50,.5)"}, {"id": "chuppah", "he": "חופה", "en": "Chuppah", "yi": "חופּה", "d": "הרגעים הקדושים מתחת לחופה", "h": "rgba(46,120,92,.55)"}, {"id": "dancing", "he": "ריקודים", "en": "Dancing", "yi": "טענץ", "d": "מעגלי ריקוד וסטים סוחפים", "h": "rgba(190,140,50,.5)"}, {"id": "vlog", "he": "ולוג", "en": "Vlog", "yi": "וולאָג", "d": "סרט שלם מהשטח – מסתובבים בין המקומות ורואים איך היה", "h": "rgba(60,90,130,.5)"}], "items": [{"id": "r2", "type": "video", "cat": "dancing", "he": "יוני שטיין & יוסי טכובר & אהרן גורדון", "en": "Yoni Stein & Yossi Tchuver & Aharon Gordon", "yi": "", "url": "https://www.youtube.com/watch?v=5Fp1pr0W45o", "feat": true}, {"id": "r1", "type": "video", "cat": "vlog", "he": "א שבת אין צפת", "en": "A Shabbos in Tzfas", "yi": "אַ שבת אין צפֿת", "url": "https://drive.google.com/file/d/10Q2Uc1Kbok1p1uzvjXuG2mIw8xQGms_H/view", "feat": false}], "acats": [{"id": "a-chasanim", "he": "סינגלים לחתנים", "en": "Singles for Chassanim", "yi": "סינגלס פֿאַר חתנים"}, {"id": "a-yeshivos", "he": "סינגלים לישיבות", "en": "Yeshiva Singles", "yi": "סינגלס פֿאַר ישיבות"}, {"id": "a-grammen", "he": "גראמען", "en": "Grammen", "yi": "גראַמען"}, {"id": "a-kabbalas", "he": "קבלת פנים", "en": "Reception", "yi": "קבלת־פּנים"}, {"id": "a-shonot", "he": "שונות", "en": "Misc", "yi": "פֿאַרשידענעס"}]}</script>
 <script>
@@ -1507,7 +1512,7 @@ function renderReviews(){const el=$('rvl');if(!el)return;const R=(D.reviews||[])
  el.innerHTML=R.map((r,i)=>{const txt=nm(r),img=imgSrc(r.img),bg=BG.length?BG[(i*2+1)%BG.length]:'';
   const ini=(()=>{const w=r.name.replace(/^ר['׳]\s*/,'').trim().split(/\s+/).filter(Boolean);return w.length>1?w[0][0]+'״'+w[w.length-1][0]:(w[0]||' ')[0]})();
   const role=(LANG!=='he'&&r['role_'+LANG])||r.role||'';
-  return `<article class="rvk${i%2?' alt':''}">${bg?`<div class="rvbg" style="background-image:url('https://i.ytimg.com/vi/${bg}/hqdefault.jpg')"></div>`:''}<div class="rvsh"></div>
+  return `<article class="rvk${i%2?' alt':''}"><div class="rvsh"></div>
   <div class="rvin"><span class="rvq" aria-hidden="true">”</span><p class="${txt?'':'soon'}">${txt?esc(txt):T('ההמלצה תתווסף בקרוב')}</p>
   <div class="rvf"><div class="rva">${img?`<img src="${esc(img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span>${esc(ini)}</span></div><div class="rvn"><b>${esc(r.name)}</b>${role?`<span>${esc(role)}</span>`:''}${r.date?`<small>${esc(r.date)}</small>`:''}</div></div></div></article>`}).join('')||`<p class="vempty">${T('ההמלצה תתווסף בקרוב')}</p>`}
 function renderAll(){
